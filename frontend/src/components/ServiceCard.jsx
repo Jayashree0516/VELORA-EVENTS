@@ -8,7 +8,7 @@ export default function ServiceCard({ service, index = 0 }) {
         <span className="service-card__number" aria-hidden="true">0{index + 1}</span>
         <span className="service-card__arrow" aria-hidden="true">↗</span>
       </Link>
-      <div className="service-card__body"><h3><Link to={`/services/${service.slug}`}>{service.title}</Link></h3><p>{service.short}</p><Link className="text-link" to={`/services/${service.slug}`}>Discover the service <span aria-hidden="true">→</span></Link></div>
+      <div className="service-card__body"><h3><Link to={`/services/${service.slug}`}>{service.title}</Link></h3><p>{service.short}</p><Link className="text-link" to={`/services/${service.slug}`}>View Details <span aria-hidden="true">→</span></Link></div>
     </article>
   );
 }

@@ -136,8 +136,11 @@ def update_enquiry_status(enquiry_id):
 @jwt_required()
 def bookings():
     rows = dict_rows(
-        "SELECT b.*, c.name, c.email, c.phone "
+        "SELECT b.*, c.name, c.email, c.phone, "
+        "COALESCE(p.title, CASE WHEN b.notes LIKE 'Package preference: Custom / discuss options.%' "
+        "THEN 'Custom / discuss options' END) AS package_title "
         "FROM bookings b JOIN customers c ON c.id=b.customer_id "
+        "LEFT JOIN packages p ON p.id=b.package_id "
         "ORDER BY b.created_at DESC"
     )
     return jsonify({"bookings": rows})

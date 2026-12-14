@@ -11,6 +11,7 @@ import NotFound from './pages/NotFound.jsx';
 import Packages from './pages/Packages.jsx';
 import Portfolio from './pages/Portfolio.jsx';
 import ServiceDetail from './pages/ServiceDetail.jsx';
+import ServiceEnquiry from './pages/ServiceEnquiry.jsx';
 import Services from './pages/Services.jsx';
 import ProtectedRoute from './admin/ProtectedRoute.jsx';
 import AdminLayout from './admin/AdminLayout.jsx';
@@ -33,6 +34,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/services" element={<Services />} />
+        <Route path="/services/:slug/enquire" element={<ServiceEnquiry />} />
         <Route path="/services/:slug" element={<ServiceDetail />} />
         <Route path="/portfolio" element={<Portfolio />} />
         <Route path="/gallery" element={<Gallery />} />

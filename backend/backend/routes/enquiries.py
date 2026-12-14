@@ -3,6 +3,7 @@ import re
 
 from flask import Blueprint, jsonify, request
 from db import get_connection
+from service_categories import SERVICE_CATEGORIES
 
 enquiries_bp = Blueprint("enquiries", __name__, url_prefix="/api/enquiries")
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
@@ -15,9 +16,15 @@ def create_enquiry():
     email = str(data.get("email", "")).strip().lower()
     phone = str(data.get("phone", "")).strip()
     event_type = str(data.get("eventType", "")).strip()
+    service_slug = str(data.get("serviceSlug", "")).strip()
     event_date = data.get("date") or None
     location = str(data.get("location", "")).strip() or None
     message = str(data.get("message", "")).strip()
+
+    if service_slug:
+        if service_slug not in SERVICE_CATEGORIES:
+            return jsonify({"message": "Please select a valid service category."}), 400
+        event_type = SERVICE_CATEGORIES[service_slug]
 
     if not 2 <= len(name) <= 120:
         return jsonify({"message": "Name must be between 2 and 120 characters."}), 400

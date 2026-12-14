@@ -4,10 +4,12 @@ from datetime import date
 from flask import Blueprint, jsonify, request
 
 from db import get_connection
+from service_categories import SERVICE_CATEGORIES
 
 bookings_bp = Blueprint("bookings", __name__, url_prefix="/api/bookings")
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 PHONE_RE = re.compile(r"^[0-9+() .-]{7,30}$")
+CUSTOM_PACKAGE = "Package preference: Custom / discuss options."
 
 
 @bookings_bp.post("")
@@ -17,11 +19,30 @@ def create_booking():
     email = str(data.get("email", "")).strip().lower()
     phone = str(data.get("phone", "")).strip()
     event_type = str(data.get("eventType", "")).strip()
+    service_slug = str(data.get("serviceSlug", "")).strip()
     event_date = data.get("date") or None
     location = str(data.get("location", "")).strip() or None
     guest_count = data.get("guestCount")
     budget = str(data.get("budget", "")).strip() or None
     notes = str(data.get("message", "")).strip() or None
+    package_value = data.get("packageId")
+    package_text = str(package_value).strip().lower() if package_value is not None else ""
+    package_choice = str(data.get("packageChoice", "")).strip().lower()
+    custom_package = package_text == "custom" or package_choice == "custom"
+    package_id = None
+
+    if service_slug:
+        if service_slug not in SERVICE_CATEGORIES:
+            return jsonify({"message": "Please select a valid service category."}), 400
+        event_type = SERVICE_CATEGORIES[service_slug]
+    if package_value not in (None, "") and package_text != "custom":
+        if not re.fullmatch(r"\d+", package_text):
+            return jsonify({"message": "Please select a valid package."}), 400
+        package_id = int(package_text)
+        if package_id < 1:
+            return jsonify({"message": "Please select a valid package."}), 400
+    if package_id is not None and custom_package:
+        return jsonify({"message": "Select either a listed package or the custom option."}), 400
 
     if not 2 <= len(name) <= 120:
         return jsonify({"message": "Name must be between 2 and 120 characters."}), 400
@@ -59,6 +80,25 @@ def create_booking():
     connection = get_connection()
     cursor = connection.cursor()
     try:
+        if package_id is not None:
+            cursor.execute(
+                "SELECT id FROM packages WHERE id=%s AND is_active=TRUE",
+                (package_id,),
+            )
+            if not cursor.fetchone():
+                connection.rollback()
+                return jsonify({"message": "That package is no longer available. Please choose another option."}), 400
+
+        service_id = None
+        if service_slug:
+            cursor.execute(
+                "SELECT id FROM services WHERE slug=%s AND is_active=TRUE",
+                (service_slug,),
+            )
+            service_row = cursor.fetchone()
+            if service_row:
+                service_id = service_row[0]
+
         cursor.execute(
             "INSERT INTO customers (name,email,phone) VALUES (%s,%s,%s) "
             "ON DUPLICATE KEY UPDATE name=VALUES(name), phone=VALUES(phone)",
@@ -66,11 +106,13 @@ def create_booking():
         )
         cursor.execute("SELECT id FROM customers WHERE email=%s AND phone=%s", (email, phone))
         customer_id = cursor.fetchone()[0]
+        if custom_package:
+            notes = f"{CUSTOM_PACKAGE}\n\n{notes}" if notes else CUSTOM_PACKAGE
         cursor.execute(
             "INSERT INTO bookings "
-            "(customer_id,event_type,event_date,event_location,guest_count,budget,notes) "
-            "VALUES (%s,%s,%s,%s,%s,%s,%s)",
-            (customer_id, event_type, event_date, location, guest_count, budget, notes),
+            "(customer_id,service_id,package_id,event_type,event_date,event_location,guest_count,budget,notes,status) "
+            "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,'Pending')",
+            (customer_id, service_id, package_id, event_type, event_date, location, guest_count, budget, notes),
         )
         booking_id = cursor.lastrowid
         connection.commit()
