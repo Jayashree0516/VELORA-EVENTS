@@ -1,6 +1,5 @@
 import Button from './Button.jsx';
 import Reveal from './Reveal.jsx';
-import { galleryImages } from '../data/gallery.js';
 
 const principles = [
   { title: 'Creativity', description: 'Unique concepts for every occasion.' },
@@ -8,8 +7,7 @@ const principles = [
   { title: 'Perfection', description: 'A seamless event experience from beginning to end.' },
 ];
 
-export default function AboutEditorial({ id, headingLevel = 2 }) {
-  const image = galleryImages[0];
+export default function AboutEditorial({ id, headingLevel = 2, image }) {
   const Heading = headingLevel === 1 ? 'h1' : 'h2';
 
   return (

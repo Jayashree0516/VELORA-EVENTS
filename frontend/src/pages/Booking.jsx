@@ -75,8 +75,8 @@ export default function Booking() {
         <PageHero
           className="page-hero--floral page-hero--booking"
           eyebrow="Your celebration begins here"
-          title="LET'S PLAN SOMETHING"
-          emphasis="BEAUTIFUL"
+          title="Let's plan something"
+          emphasis="beautiful."
           description="Tell us about your celebration. Share your vision, and let VELORA EVENTS bring every detail to life."
         />
         <section className="section booking-section">

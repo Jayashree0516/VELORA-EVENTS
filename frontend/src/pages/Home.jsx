@@ -5,12 +5,14 @@ import PageMeta from '../components/PageMeta.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 import ServiceCard from '../components/ServiceCard.jsx';
 import WorkCard from '../components/WorkCard.jsx';
-import { galleryImages } from '../data/gallery.js';
-import { portfolioItems } from '../data/portfolio.js';
+import { homeImages } from '../data/eventImages.js';
 import { services } from '../data/services.js';
 import { experiencePrinciples } from '../data/testimonials.js';
 
-const heroImage = 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=2400&q=90';
+const featuredServices = services.slice(0, 3).map((service) => {
+  const image = homeImages.serviceCards[service.slug];
+  return { ...service, image: image.src, alt: image.alt };
+});
 
 export default function Home() {
   return (
@@ -18,7 +20,7 @@ export default function Home() {
       <PageMeta title="Home" description="VELORA EVENTS creates thoughtful weddings, corporate gatherings and private celebrations. Every Moment. Beautifully Orchestrated." />
       <main id="main-content">
         <section className="hero">
-          <img className="hero__image" src={heroImage} alt="" fetchpriority="high" />
+          <img className="hero__image" src={homeImages.hero.src} alt={homeImages.hero.alt} fetchpriority="high" />
           <div className="hero__shade"></div>
           <div className="container hero__content">
             <p className="eyebrow"><span className="eyebrow-rule"></span> VELORA EVENTS <span className="eyebrow-rule"></span> EST. IN THE MOMENT</p>
@@ -38,19 +40,19 @@ export default function Home() {
           </div>
         </section>
 
-        <AboutEditorial id="introduction" />
+        <AboutEditorial id="introduction" image={homeImages.editorial} />
 
         <section className="section services-preview section--charcoal">
           <div className="container">
             <div className="section-heading-row"><SectionHeading eyebrow="What we create" title={<>An occasion for <em>every story.</em></>} description="A thoughtful team, a clear plan and an experience shaped around the way you want people to feel." light /><Link className="text-link text-link--gold" to="/services">Explore every service <span aria-hidden="true">↗</span></Link></div>
-            <div className="service-grid">{services.slice(0, 3).map((service, index) => <ServiceCard key={service.slug} service={service} index={index} />)}</div>
+            <div className="service-grid">{featuredServices.map((service, index) => <ServiceCard key={service.slug} service={service} index={index} />)}</div>
           </div>
         </section>
 
         <section className="section selected-work">
           <div className="container">
             <div className="section-heading-row"><SectionHeading eyebrow="A sense of the possible" title={<>Gathered with <em>intention.</em></>} description="Every celebration has its own character. Here are a few glimpses of the worlds we love to create." /><Link className="text-link" to="/portfolio">View the portfolio <span aria-hidden="true">↗</span></Link></div>
-            <div className="work-grid">{portfolioItems.slice(0, 4).map((item, index) => <WorkCard key={item.title} item={item} index={index} />)}</div>
+            <div className="work-grid">{homeImages.featuredWork.map((item, index) => <WorkCard key={item.title} item={item} index={index} />)}</div>
           </div>
         </section>
 
@@ -61,10 +63,18 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="promise-quote">
+          <div className="container promise-quote__inner">
+            <p className="eyebrow">The VELORA promise</p>
+            <blockquote>“The most beautiful events are not just seen. They are felt.”</blockquote>
+            <p>Considered planning, thoughtful details and the freedom to be fully present.</p>
+          </div>
+        </section>
+
         <section className="gallery-preview section">
           <div className="container">
             <div className="section-heading-row"><SectionHeading eyebrow="The little things, the lasting feeling" title={<>A glimpse into <em>VELORA.</em></>} /><Link className="text-link" to="/gallery">Visit the gallery <span aria-hidden="true">↗</span></Link></div>
-            <div className="gallery-preview__grid">{galleryImages.slice(1, 5).map((image) => <Link className="gallery-preview__item" to="/gallery" key={image.caption}><img src={image.src} alt={image.alt} loading="lazy" decoding="async" /><span>{image.caption}</span></Link>)}</div>
+            <div className="gallery-preview__grid">{homeImages.galleryPreview.map((image) => <Link className="gallery-preview__item" to="/gallery" key={image.caption}><img src={image.src} alt={image.alt} loading="lazy" decoding="async" /><span>{image.caption}</span></Link>)}</div>
           </div>
         </section>
 

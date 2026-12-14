@@ -1,3 +1,5 @@
+import { serviceDetailImages, serviceImages } from './eventImages.js';
+
 export const services = [
   {
     slug: 'wedding-celebrations',
@@ -5,8 +7,9 @@ export const services = [
     short: 'A celebration shaped around your story, with every detail held in harmony.',
     description: 'From the first planning conversation to the final farewell, we bring your ideas together into a wedding that feels unmistakably yours. Our team guides the creative, the logistics and all the in-between moments.',
     capabilities: ['Full-service wedding planning', 'Ceremony and reception design', 'Guest experience and hospitality', 'Vendor and venue coordination', 'On-the-day production'],
-    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85',
-    alt: 'A softly lit wedding reception arranged for an intimate celebration',
+    image: serviceImages['wedding-celebrations'].src,
+    alt: serviceImages['wedding-celebrations'].alt,
+    detailImages: serviceDetailImages['wedding-celebrations'],
   },
   {
     slug: 'corporate-events',
@@ -14,8 +17,9 @@ export const services = [
     short: 'Gatherings with purpose, designed to move people and ideas forward.',
     description: 'We create polished, people-first experiences for teams, partners and audiences. From a considered leadership summit to a lively company celebration, we make the brief feel like an occasion.',
     capabilities: ['Conferences and summits', 'Brand launches and showcases', 'Award evenings', 'Company celebrations', 'Registration and guest journeys'],
-    image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1400&q=85',
-    alt: 'Guests arriving at a contemporary professional event',
+    image: serviceImages['corporate-events'].src,
+    alt: serviceImages['corporate-events'].alt,
+    detailImages: serviceDetailImages['corporate-events'],
   },
   {
     slug: 'private-celebrations',
@@ -23,8 +27,9 @@ export const services = [
     short: 'Personal milestones made warm, distinctive and wonderfully effortless.',
     description: 'The best gatherings feel generous and personal. We plan birthdays, anniversaries and family occasions with a thoughtful eye for atmosphere, timing and the details your guests will remember.',
     capabilities: ['Milestone birthdays', 'Anniversaries and family gatherings', 'Private dinners', 'Bespoke themes and styling', 'Guest and host support'],
-    image: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1400&q=85',
-    alt: 'An elegant dinner table dressed for a private celebration',
+    image: serviceImages['private-celebrations'].src,
+    alt: serviceImages['private-celebrations'].alt,
+    detailImages: serviceDetailImages['private-celebrations'],
   },
   {
     slug: 'destination-events',
@@ -32,8 +37,9 @@ export const services = [
     short: 'A sense of place, a seamless plan and a journey worth taking.',
     description: 'We bring the right people together in places that inspire. Destination planning combines careful preparation, local knowledge and a welcoming guest experience from arrival to departure.',
     capabilities: ['Destination research and venue sourcing', 'Travel and guest logistics', 'Multi-day event planning', 'Local supplier coordination', 'Welcome and farewell experiences'],
-    image: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1400&q=85',
-    alt: 'A destination celebration set beneath warm evening lights',
+    image: serviceImages['destination-events'].src,
+    alt: serviceImages['destination-events'].alt,
+    detailImages: serviceDetailImages['destination-events'],
   },
   {
     slug: 'event-design-decor',
@@ -41,8 +47,9 @@ export const services = [
     short: 'A considered visual world that sets the feeling before a word is spoken.',
     description: 'Our design team translates your inspiration into spaces with character. We balance colour, lighting, florals and materials to create an atmosphere that feels effortless and intentional.',
     capabilities: ['Creative direction and moodboards', 'Floral and tablescape styling', 'Lighting and spatial design', 'Signage and stationery', 'Set-up and styling supervision'],
-    image: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85',
-    alt: 'Refined event décor with candlelight and carefully arranged flowers',
+    image: serviceImages['event-design-decor'].src,
+    alt: serviceImages['event-design-decor'].alt,
+    detailImages: serviceDetailImages['event-design-decor'],
   },
   {
     slug: 'production-logistics',
@@ -50,7 +57,8 @@ export const services = [
     short: 'Quietly capable coordination behind every seamless occasion.',
     description: 'Beautiful events are built on precise planning. We keep schedules, suppliers, spaces and people moving together so hosts can be present and guests can simply enjoy the moment.',
     capabilities: ['Production schedules and run-of-show', 'Venue and supplier management', 'Audio, visual and staging coordination', 'Guest flow and floor plans', 'Event-day operations'],
-    image: 'https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1400&q=85',
-    alt: 'A concert and event space prepared with elegant stage lighting',
+    image: serviceImages['production-logistics'].src,
+    alt: serviceImages['production-logistics'].alt,
+    detailImages: serviceDetailImages['production-logistics'],
   },
 ];

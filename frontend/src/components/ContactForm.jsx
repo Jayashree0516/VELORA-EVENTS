@@ -15,14 +15,18 @@ export default function ContactForm() {
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
     try {
-      await apiRequest('/api/enquiries', { method: 'POST', body: JSON.stringify({
+      const message = [
+        data.message,
+        data.date && `Preferred event date: ${data.date}`,
+        data.location && `Event location: ${data.location}`,
+      ].filter(Boolean).join('\n\n');
+
+      await apiRequest('/api/contact', { method: 'POST', body: JSON.stringify({
         name: data.name,
         email: data.email,
         phone: data.phone,
-        eventType: data.eventType,
-        date: data.date,
-        location: data.location,
-        message: data.message,
+        subject: data.eventType,
+        message,
       }) });
       setSubmitted(true);
       form.reset();
@@ -35,7 +39,7 @@ export default function ContactForm() {
 
   return (
     <form className="inquiry-form" onSubmit={handleSubmit}>
-      {submitted && <p className="form-success" role="status">Thank you for sharing your plans. Your enquiry has been received.</p>}
+      {submitted && <p className="form-success" role="status">Thank you for reaching out. Your message has been received.</p>}
       {error && <p className="form-error" role="alert">{error}</p>}
       <div className="form-grid">
         <label>Your name<input name="name" autoComplete="name" required minLength="2" maxLength="120" placeholder="How should we address you?" /></label>
